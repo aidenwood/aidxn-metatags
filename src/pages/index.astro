@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../layouts/ToolLayout.astro';
+import ToolHeader from '../components/ToolHeader.tsx';
+import ToolFooter from '../components/ToolFooter.tsx';
+import MetaTagGenerator from '../components/MetaTagGenerator.tsx';
+
+const TOOL_NAME = 'Meta Tag Generator';
+const TOOL_DESCRIPTION = 'Generate meta tags and preview how your page looks when shared on Google, Twitter, Facebook, LinkedIn, and Slack.';
+const GITHUB_URL = 'https://github.com/aidenwood/aidxn-metatags';
+---
+
+<ToolLayout title={`${TOOL_NAME} — Aidxn Design`} description={TOOL_DESCRIPTION}>
+  <ToolHeader client:load toolName={TOOL_NAME} />
+
+  <main class="mx-auto w-full max-w-[1920px] px-5 py-12 md:px-10 lg:px-16">
+    <div class="mb-10 space-y-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="text-2xl font-bold text-white sm:text-3xl">{TOOL_NAME}</h1>
+        <span class="rounded-full bg-violet-500/10 px-3 py-1 text-[12px] font-medium text-violet-400">
+          Free & Open Source
+        </span>
+      </div>
+      <p class="max-w-2xl text-[15px] text-neutral-400">{TOOL_DESCRIPTION}</p>
+    </div>
+
+    <MetaTagGenerator client:load />
+  </main>
+
+  <ToolFooter client:load toolName={TOOL_NAME} githubUrl={GITHUB_URL} />
+</ToolLayout>
